@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal</title>
+	 <!-- Exercise 1 - Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Exercise 1 - Internal CSS -->
+    <style>
+        body{
+            background-color:#f2f2f2;
+        }
+    </style>
+     <!-- Exercise 1 - External CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="icon" href="data:,">
+    
+</head>
+<body>
+    <!-- Task 1 - Navigation -->
+    <nav>
+        <h2>Community Portal</h2>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#contact">Contact Us</a>
+        <a href="help.html" target="_blank">Help</a>
+    </nav>
+
+    <!-- Task 3-->
+    <div id="welcomeBanner">
+        <h1>Welcome, Resident!</h1>
+        <p class="highlight">Enjoy community events and local services.</p>
+        <p>
+            Special Offer:
+            <span style="color: red; font-weight: bold;">Free Event Registration!</span>
+        </p>
+    </div>
+
+    <!-- Task 1 - Main -->
+    <main>
+        <!-- Task 2-->
+        <section id="home">
+            <h2>Welcome to the Local Community Event Portal</h2>
+            <p>This portal helps residents access local events and services.</p>
+        </section>
+
+        <!-- Task 2 -->
+        <section id="events">
+            <h2>Upcoming Events</h2>
+            <ul>
+                <li>Community Clean-Up - June 15, 2026</li>
+                <li>Farmers Market - Every Saturday</li>
+                <li>Outdoor Movie Night - July 10, 2026</li>
+            </ul>
+        </section>
+
+        <!-- Task 4-->
+        <section id="gallery">
+            <h2>Community Event Gallery</h2>
+            <table border="1">
+                <caption>Past Community Events</caption>
+                <tr>
+                    <td>
+                        <img src="event1.jpg" alt="Clean Up Drive" title="Community Clean Up" class="event-img">
+                        <p>Clean Up Drive</p>
+                    </td>
+                    <td>
+                        <img src="event2.jpg" alt="Sports Event" title="Annual Sports Meet" class="event-img">
+                        <p>Sports Meet</p>
+                    </td>
+                    <td>
+                        <img src="event3.jpg" alt="Cultural Fest" title="Cultural Festival" class="event-img">
+                        <p>Cultural Fest</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <img src="event4.jpg" alt="Music Program" title="Music Night" class="event-img">
+                        <p>Music Program</p>
+                    </td>
+                    <td>
+                        <img src="event5.jpg" alt="Food Festival" title="Food Festival" class="event-img">
+                        <p>Food Festival</p>
+                    </td>
+                    <td>
+                        <img src="event6.jpg" alt="Tree Plantation" title="Tree Plantation Drive" class="event-img">
+                        <p>Tree Plantation</p>
+                    </td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Task 5-->
+        <section id="registration">
+            <h2>Event Registration</h2>
+            <form id="registrationForm" onsubmit="submitRegistration(event)">
+                <label for="name">Name:</label>
+                <input type="text" id="name" placeholder="Enter your name" required autofocus>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+
+                <label for="eventDate">Event Date:</label>
+                <input type="date" id="eventDate" required>
+
+                <label for="eventType">Event Type:</label>
+                <select id="eventType" required onchange="savePreference(this.value)">
+                    <option value="">Select Event</option>
+                    <option value="Sports Meet">Sports Meet</option>
+                    <option value="Cultural Fest">Cultural Fest</option>
+                    <option value="Clean Up Drive">Clean Up Drive</option>
+                    <option value="Music Night">Music Night</option>
+                </select>
+
+                <label for="registrationMessage">Message:</label>
+                <textarea id="registrationMessage" placeholder="Enter your message"></textarea>
+
+                <button type="submit">Register</button>
+                <output id="result"></output>
+            </form>
+        </section>
+
+        <!-- Task 6-->
+        <section id="feedback">
+            <h2>Event Feedback Form</h2>
+            <div class="form-area">
+                <label for="phone">Phone Number:</label>
+                <input type="text" id="phone" placeholder="Enter phone number" onblur="validatePhone()">
+                <p id="phoneMsg" class="status"></p>
+
+                <label for="feeEvent">Select Event:</label>
+                <select id="feeEvent" onchange="showFee(this.value)">
+                    <option value="">Choose Event</option>
+                    <option value="100">Sports Meet</option>
+                    <option value="200">Cultural Fest</option>
+                    <option value="150">Music Night</option>
+                </select>
+                <p id="fee" class="status"></p>
+
+                <label for="feedbackText">Feedback:</label>
+                <textarea id="feedbackText" placeholder="Enter feedback" onkeyup="countChars()"></textarea>
+                <p id="count" class="status">Characters: 0</p>
+
+                <img src="event.jpg" class="event-img event-preview" ondblclick="enlargeImage(this)" alt="Event Image">
+                <button type="button" onclick="submitFeedback()">Submit</button>
+            </div>
+        </section>
+
+        <!-- Task 7-->
+        <section id="video">
+            <h2>Community Event Promo</h2>
+            <video controls oncanplay="videoReady()">
+                <source src="event promo.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+            <p id="videoMessage" class="status"></p>
+        </section>
+
+        <!-- Task 8 -->
+        <section id="preferences">
+            <h2>Event Preferences</h2>
+            <div class="form-area">
+                <label for="preferredEvent">Preferred Event:</label>
+                <select id="preferredEvent" onchange="savePreference(this.value)">
+                    <option value="">Select Event</option>
+                    <option value="Sports Meet">Sports Meet</option>
+                    <option value="Cultural Fest">Cultural Fest</option>
+                    <option value="Clean Up Drive">Clean Up Drive</option>
+                    <option value="Music Night">Music Night</option>
+                </select>
+                <button type="button" onclick="clearPreferences()">Clear Preferences</button>
+                <p id="preferenceMessage" class="status"></p>
+            </div>
+        </section>
+
+        <!-- Task 9 -->
+        <section id="location">
+            <h2>Nearby Event Locator</h2>
+            <button type="button" onclick="findLocation()">Find Nearby Events</button>
+            <p id="locationOutput" class="status"></p>
+        </section>
+
+        <!-- Task 2  -->
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>Email: cityportal@gmail.com</p>
+        </section>
+
+    </main>
+
+    <!-- Task 1 - Footer -->
+    <footer>
+        <p>&copy; 2026 Local Community Event Portal.</p>
+    </footer>
+
+    <!-- Task 10 -->
+    <script>
+        var registrationCompleted = false;
+
+        function submitRegistration(event) {
+            event.preventDefault();
+            registrationCompleted = true;
+            document.getElementById("result").value =
+                "Registration Submitted Successfully!";
+            console.log("Registration submitted for:", document.getElementById("eventType").value);
+        }
+
+        function validatePhone() {
+            var phone = document.getElementById("phone").value;
+            document.getElementById("phoneMsg").innerText =
+                /^\d{10}$/.test(phone) ? "Valid Phone Number" : "Invalid Phone Number";
+        }
+
+        function showFee(value) {
+            document.getElementById("fee").innerText =
+                value === "" ? "" : "Event Fee: Rs. " + value;
+        }
+
+        function submitFeedback() {
+            alert("Feedback Submitted Successfully!");
+        }
+
+        function enlargeImage(image) {
+            image.style.width = "220px";
+        }
+
+        function countChars() {
+            var text = document.getElementById("feedbackText").value;
+            document.getElementById("count").innerText = "Characters: " + text.length;
+        }
+
+        function videoReady() {
+            document.getElementById("videoMessage").innerText = "Video ready to play";
+        }
+
+        function savePreference(eventName) {
+            document.getElementById("eventType").value = eventName;
+            document.getElementById("preferredEvent").value = eventName;
+            localStorage.setItem("event", eventName);
+            sessionStorage.setItem("user", "Resident");
+            document.getElementById("preferenceMessage").innerText =
+                eventName === "" ? "" : "Saved preference: " + eventName;
+            console.log("Preferred event saved:", eventName);
+        }
+
+        function clearPreferences() {
+            localStorage.clear();
+            sessionStorage.clear();
+            document.getElementById("eventType").value = "";
+            document.getElementById("preferredEvent").value = "";
+            document.getElementById("preferenceMessage").innerText = "Preferences Cleared";
+        }
+
+        function findLocation() {
+            var output = document.getElementById("locationOutput");
+
+            if (!navigator.geolocation) {
+                output.innerText = "Geolocation not supported.";
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    output.innerHTML =
+                        "Latitude: " + position.coords.latitude +
+                        "<br>Longitude: " + position.coords.longitude;
+                },
+                function(error) {
+                    if (error.code === error.PERMISSION_DENIED) {
+                        output.innerText = "Location permission denied.";
+                    } else if (error.code === error.TIMEOUT) {
+                        output.innerText = "Location request timed out.";
+                    } else {
+                        output.innerText = "Unable to get location.";
+                    }
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 5000,
+                    maximumAge: 0
+                }
+            );
+        }
+
+        window.onload = function() {
+            var savedEvent = localStorage.getItem("event");
+            if (savedEvent) {
+                document.getElementById("eventType").value = savedEvent;
+                document.getElementById("preferredEvent").value = savedEvent;
+                document.getElementById("preferenceMessage").innerText =
+                    "Loaded preference: " + savedEvent;
+            }
+            console.log("Local Community Event Portal loaded.");
+            console.log("Saved preference:", savedEvent);
+        };
+
+        window.onbeforeunload = function() {
+            var name = document.getElementById("name").value;
+            if (name !== "" && !registrationCompleted) {
+                return "Your form is not finished!";
+            }
+        };
+    </script>
+</body>
+</html>

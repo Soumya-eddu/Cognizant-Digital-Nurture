@@ -1,0 +1,449 @@
+/* ==================================================
+   Exercise 2 - Universal Selector
+   ================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ==================================================
+   Exercise 3 & 4 - Body Styling
+   ================================================== */
+
+body{
+    font-family:'Poppins',sans-serif;
+
+    background-color:#f2f2f2;
+
+    background-image:url("background.jpg");
+
+    background-size:cover;
+    background-position:center;
+
+    color:#222;
+}
+
+/* ==================================================
+   Exercise 2 - Element Selector
+   ================================================== */
+
+h2{
+    color:#173f88;
+}
+
+/* ==================================================
+   Exercise 2 - ID Selector
+   ================================================== */
+
+#mainHeader{
+    border-bottom:4px solid #ff4000;
+
+    padding-bottom:8px;
+}
+
+#welcomeBanner{
+    background-color:rgba(0,0,255,0.8);
+
+    color:white;
+
+    padding:20px;
+
+    text-align:center;
+}
+
+/* ==================================================
+   Exercise 2 - Class Selector
+   ================================================== */
+
+.eventCard,
+.event-card{
+    border:2px solid #173f88;
+
+    margin:12px 0;
+
+    padding:14px;
+
+    background-color:#eef6ff;
+}
+
+.highlight{
+    background-color:#ff4000;
+
+    font-weight:bold;
+
+    padding:6px;
+}
+
+/* ==================================================
+   Exercise 4 - Typography
+   ================================================== */
+
+h1{
+    font-size:40px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:3px;
+
+    text-align:center;
+
+    margin:15px;
+}
+
+h2{
+    font-size:28px;
+
+    font-style:italic;
+
+    font-weight:600;
+
+    text-align:center;
+
+    letter-spacing:1px;
+}
+
+p{
+    line-height:1.8;
+}
+
+/* ==================================================
+   Exercise 5 - Navigation Styling
+   ================================================== */
+
+nav{
+    align-items:center;
+
+    background-color:#173f88;
+
+    display:flex;
+
+    gap:20px;
+
+    padding:15px 24px;
+}
+
+nav h2{
+    margin-right:auto;
+
+    color:white;
+}
+
+nav a:link{
+    color:white;
+
+    text-decoration:none;
+}
+
+nav a:visited{
+    color:#dddddd;
+}
+
+nav a:hover{
+    color:yellow;
+}
+
+nav a:active{
+    color:red;
+}
+
+/* ==================================================
+   Exercise 5 - List Styling
+   ================================================== */
+
+ul{
+    list-style-type:square;
+
+    list-style-position:inside;
+
+    margin:15px;
+
+    padding:15px;
+}
+
+li{
+    padding:5px;
+
+    margin-bottom:5px;
+}
+
+/* ==================================================
+   Exercise 8 - Layout & Box Model
+   ================================================== */
+
+main{
+    max-width:960px;
+
+    margin:auto;
+
+    padding:20px;
+}
+
+section{
+    background:white;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+
+    box-shadow:0 0 8px #ddd;
+
+    margin-bottom:20px;
+
+    padding:20px;
+}
+
+/* ==================================================
+   Exercise 3 - Gradient Section Headers
+   ================================================== */
+
+section h2{
+    background:linear-gradient(to right,#0066cc,#00bfff);
+
+    color:white;
+
+    padding:10px;
+
+    border-radius:5px;
+
+    margin-bottom:15px;
+}
+
+/* ==================================================
+   Exercise 6 - Multi Column Layout
+   ================================================== */
+
+#events,
+#newsArticle{
+    column-count:2;
+
+    column-gap:30px;
+
+    column-rule:1px solid gray;
+}
+
+/* ==================================================
+   Exercise 7 - Table Styling
+   ================================================== */
+
+table{
+    width:100%;
+
+    border-collapse:collapse;
+
+    text-align:center;
+}
+
+caption{
+    font-weight:bold;
+
+    margin-bottom:10px;
+}
+
+td,
+th{
+    border:1px solid #333;
+
+    padding:10px;
+}
+
+tr:nth-child(even){
+    background-color:#f2f2f2;
+}
+
+/* ==================================================
+   Exercise 8 - Image Styling
+   ================================================== */
+
+.event-img{
+    width:200px;
+
+    height:120px;
+
+    object-fit:cover;
+
+    border:3px solid black;
+
+    padding:5px;
+
+    margin:5px;
+}
+
+/* ==================================================
+   Exercise 8 - Forms
+   ================================================== */
+
+form,
+.form-area{
+    max-width:430px;
+
+    margin:auto;
+}
+
+label{
+    display:block;
+
+    font-weight:bold;
+
+    margin-top:10px;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+
+    padding:8px;
+
+    margin:5px 0 15px;
+}
+
+/* Outline */
+
+input:focus,
+select:focus,
+textarea:focus{
+    outline:3px solid orange;
+}
+
+/* ==================================================
+   Exercise 4 - Buttons
+   ================================================== */
+
+button{
+    background:#0066cc;
+
+    border:none;
+
+    border-radius:5px;
+
+    color:white;
+
+    cursor:pointer;
+
+    padding:10px 16px;
+}
+
+button:hover{
+    background:#004999;
+}
+
+/* ==================================================
+   Exercise 2 - Grouping Selector
+   ================================================== */
+
+h3,
+p{
+    color:#333;
+}
+
+/* Style for main CTA button */
+.cta-button{
+    background-color:#007bff;
+
+    color:white;
+
+    padding:10px 18px;
+
+    border-radius:6px;
+}
+
+/* ==================================================
+   Exercise 8 - Status Messages
+   ================================================== */
+
+.status,
+output{
+    color:green;
+
+    font-weight:bold;
+
+    display:block;
+
+    margin:12px 0;
+}
+
+/* ==================================================
+   Exercise 8 - Visibility Examples
+   ================================================== */
+
+.hidden-example{
+    visibility:hidden;
+}
+
+.none-example{
+    display:none;
+}
+
+/* ==================================================
+   Exercise 7 - Video
+   ================================================== */
+
+video{
+    width:500px;
+
+    max-width:100%;
+
+    display:block;
+
+    margin:auto;
+}
+
+/* ==================================================
+   Exercise 7 - Footer
+   ================================================== */
+
+footer{
+    background:#173f88;
+
+    color:white;
+
+    text-align:center;
+
+    padding:12px;
+}
+
+/* ==================================================
+   Exercise 9 - Responsive Design
+   ================================================== */
+
+@media screen and (max-width:768px){
+
+    nav{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    nav h2{
+        margin-right:0;
+    }
+
+    h1{
+        font-size:28px;
+    }
+
+    h2{
+        font-size:22px;
+    }
+
+    .event-img{
+        width:100%;
+        height:auto;
+    }
+
+    #events,
+    #newsArticle{
+        column-count:1;
+    }
+
+    table{
+        font-size:14px;
+    }
+
+    video{
+        width:100%;
+    }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "bootstrap-5-exercises",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:css": "sass scss/custom.scss css/custom-bootstrap.css"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.3",
+    "bootstrap-icons": "^1.11.3"
+  },
+  "devDependencies": {
+    "sass": "^1.77.8"
+  }
+}
